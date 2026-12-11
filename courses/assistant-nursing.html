@@ -13,9 +13,33 @@
 <style>
 .article{max-width:900px;margin:auto}.article h2{margin-top:34px}.article p,.article li{line-height:2.15}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0}.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.fact strong{display:block;color:var(--teal);font-size:1.05rem}.cta{background:linear-gradient(125deg,#12304a,#087e8b);color:white;padding:28px;border-radius:20px}.cta h2{color:white;margin-top:0}.cta p{color:#e4f2f5}.cta .btn{background:#fff;color:#087e8b}.note{font-size:.92rem;color:var(--muted)}
 </style>
+<style>
+#site-search{background:#fff;border:1px solid #dce7ed;border-radius:20px;padding:20px;margin:22px auto 0;box-shadow:0 12px 35px #12304a10;scroll-margin-top:100px}
+#site-search .ss-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#site-search h2{margin:0;color:#12304a;font-size:1.2rem}
+#site-search .ss-sub{margin:5px 0 14px;color:#627483;font-size:.9rem}
+#site-search .ss-bar{display:flex;gap:9px;align-items:center}
+#site-search input{flex:1;min-width:0;border:2px solid #d9e6eb;border-radius:13px;padding:14px 15px;font:inherit;outline:none;background:#f8fbfc;color:#243746}
+#site-search input:focus{border-color:#087e8b;box-shadow:0 0 0 3px #087e8b20}
+#site-search button{border:0;border-radius:12px;padding:13px 17px;background:#087e8b;color:white;font:inherit;font-weight:800;cursor:pointer}
+#site-search [data-search-clear]{background:#edf4f6;color:#12304a}
+#site-search [data-search-status]{font-size:.85rem;color:#627483;margin:12px 0}
+#site-search [data-search-results]{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.site-search-result{display:flex;flex-direction:column;gap:4px;padding:13px;border:1px solid #e2eaf0;border-radius:13px;background:#fbfdfe;transition:.18s}
+.site-search-result:hover{border-color:#087e8b;transform:translateY(-2px);box-shadow:0 8px 20px #12304a10}
+.site-search-result strong{color:#12304a}.site-search-result>span:last-child{font-size:.85rem;color:#627483;line-height:1.8}
+.site-search-type{font-size:.72rem;color:#087e8b;font-weight:900}
+@media(max-width:560px){#site-search{padding:15px}#site-search .ss-bar{flex-wrap:wrap}#site-search input{flex-basis:100%}#site-search button{flex:1}}
+</style>
 </head>
 <body>
 <header class="header"><div class="container nav"><a class="brand" href="/">Landing <span>ANMCO</span></a><nav class="navlinks"><a href="/">صفحه اصلی</a><a href="/courses/pharmacy-technician.html">تکنسین داروخانه</a><a href="#register">تماس و ثبت‌نام</a></nav></div></header>
+<section id="site-search" class="container" data-site-search aria-label="جستجوی دوره‌ها و مطالب">
+<div class="ss-head"><h2>جستجوی هوشمند دوره‌ها و سرفصل‌ها</h2></div>
+<p class="ss-sub">نام دوره، مهارت یا موضوع آموزشی را جست‌وجو کنید؛ مانند «نسخه‌خوانی»، «کمک‌پرستاری» یا «انبارداری داروخانه».</p>
+<div class="ss-bar"><input type="search" aria-label="عبارت جست‌وجو" placeholder="چه چیزی می‌خواهید پیدا کنید؟" autocomplete="off"><button type="button" data-search-clear>پاک‌کردن</button></div>
+<p data-search-status aria-live="polite">عبارت موردنظر را بنویسید.</p><div data-search-results></div>
+</section>
 <main>
 <section class="hero"><div class="container"><div class="eyebrow">پذیرش و ثبت‌نام | آموزش حضوری در تهران</div><h1>دوره یک‌ساله کمک‌پرستاری در تهران؛ از آموزش مهارتی تا کارآموزی بیمارستانی</h1><p>به حوزه سلامت و مراقبت از بیماران علاقه دارید؟ در دوره یک‌ساله کمک‌پرستاری مؤسسه جهان سلامت، ابتدا چهار ماه در کلاس‌های حضوری پنجشنبه و جمعه آموزش می‌بینید و پس از آن وارد مرحله کارآموزی بیمارستانی می‌شوید.</p><div class="actions"><a class="btn" href="#register">دریافت مشاوره و شرایط ثبت‌نام</a><a class="btn alt" href="https://wa.me/989365742757">مشاوره در واتساپ</a></div></div></section>
 <section class="section"><div class="container article">
@@ -45,4 +69,5 @@
 <p class="note">توضیح: عنوان مدرک، شرایط صدور، جزئیات کارآموزی و سایر ضوابط اجرایی بر اساس مستندات و اطلاعیه رسمی مؤسسه تعیین می‌شود.</p>
 </div></section>
 </main><footer class="footer"><div class="container">مؤسسه جهان سلامت | آموزش مهارتی حوزه سلامت — <a href="/">صفحه اصلی</a></div></footer>
+<script src="/assets/site-search.js" defer></script>
 </body></html>
