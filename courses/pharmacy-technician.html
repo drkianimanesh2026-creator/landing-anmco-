@@ -12,9 +12,33 @@
 <style>
 .pt-navlink{color:#087e8b;font-weight:900}.pt-hero{background:linear-gradient(125deg,#102b45,#087e8b);padding:55px 0;color:#fff}.pt-hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}.pt-hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.6}.pt-hero p{line-height:2.2}.pt-hero img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#fff;border-radius:20px;box-shadow:0 20px 55px #001b2b55}.pt-kicker{color:#ffdc91;font-weight:900}.pt-title{display:flex;align-items:center;gap:12px}.pt-title:before{content:"";width:7px;height:30px;border-radius:8px;background:#e7a93b}.pt-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pt-gallery figure{margin:0;background:#fff;border:1px solid #e2eaf0;border-radius:17px;overflow:hidden}.pt-gallery img{width:100%;height:205px;object-fit:cover;display:block}.pt-gallery figcaption{padding:12px;font-weight:800;color:#12304a}.pt-syllabus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.pt-topic{background:#fff;border:1px solid #e2eaf0;border-radius:14px;padding:16px;display:flex;gap:12px}.pt-num{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e7f4f4;color:#087e8b;font-weight:900}.pt-topic h3{margin:0 0 5px;color:#12304a;font-size:1rem}.pt-topic p{margin:0;color:#627483;font-size:.9rem;line-height:1.9}.pt-register{background:linear-gradient(130deg,#102b45,#126b70);color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px)}.pt-register h2{color:#fff}.pt-register p{color:#e0edf1}.pt-register .btn{background:#f1c96e;color:#17283d}.pt-register .btn.alt{background:transparent;color:#fff;border-color:#ffffff88}.pt-faq details{background:#fff;border:1px solid #e2eaf0;border-radius:12px;padding:14px 18px;margin:10px 0}.pt-faq summary{font-weight:900;color:#12304a;cursor:pointer}.pt-note{font-size:.88rem;color:#637586}
 @media(max-width:760px){.pt-hero .container{grid-template-columns:1fr}.pt-gallery{grid-template-columns:1fr}.pt-gallery img{height:220px}.pt-syllabus{grid-template-columns:1fr}}
-</style></head>
+</style><style>
+#site-search{background:#fff;border:1px solid #dce7ed;border-radius:20px;padding:20px;margin:22px auto 0;box-shadow:0 12px 35px #12304a10;scroll-margin-top:100px}
+#site-search .ss-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#site-search h2{margin:0;color:#12304a;font-size:1.2rem}
+#site-search .ss-sub{margin:5px 0 14px;color:#627483;font-size:.9rem}
+#site-search .ss-bar{display:flex;gap:9px;align-items:center}
+#site-search input{flex:1;min-width:0;border:2px solid #d9e6eb;border-radius:13px;padding:14px 15px;font:inherit;outline:none;background:#f8fbfc;color:#243746}
+#site-search input:focus{border-color:#087e8b;box-shadow:0 0 0 3px #087e8b20}
+#site-search button{border:0;border-radius:12px;padding:13px 17px;background:#087e8b;color:white;font:inherit;font-weight:800;cursor:pointer}
+#site-search [data-search-clear]{background:#edf4f6;color:#12304a}
+#site-search [data-search-status]{font-size:.85rem;color:#627483;margin:12px 0}
+#site-search [data-search-results]{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.site-search-result{display:flex;flex-direction:column;gap:4px;padding:13px;border:1px solid #e2eaf0;border-radius:13px;background:#fbfdfe;transition:.18s}
+.site-search-result:hover{border-color:#087e8b;transform:translateY(-2px);box-shadow:0 8px 20px #12304a10}
+.site-search-result strong{color:#12304a}.site-search-result>span:last-child{font-size:.85rem;color:#627483;line-height:1.8}
+.site-search-type{font-size:.72rem;color:#087e8b;font-weight:900}
+@media(max-width:560px){#site-search{padding:15px}#site-search .ss-bar{flex-wrap:wrap}#site-search input{flex-basis:100%}#site-search button{flex:1}}
+</style>
+</head>
 <body>
 <header class="header"><div class="container nav"><a class="brand" href="/">Landing <span>ANMCO</span></a><nav class="navlinks" aria-label="منوی اصلی"><a href="/">صفحه اصلی</a><a class="pt-navlink" href="/courses/pharmacy-technician.html" aria-current="page">کارگاه تکنسین داروخانه</a><a href="#overview">معرفی کارگاه</a><a href="#syllabus">سرفصل‌ها</a><a href="#register">ثبت‌نام و تماس</a></nav></div></header>
+<section id="site-search" class="container" data-site-search aria-label="جستجوی دوره‌ها و مطالب">
+<div class="ss-head"><h2>جستجوی هوشمند دوره‌ها و سرفصل‌ها</h2></div>
+<p class="ss-sub">نام دوره، مهارت یا موضوع آموزشی را جست‌وجو کنید؛ مانند «نسخه‌خوانی»، «کمک‌پرستاری» یا «انبارداری داروخانه».</p>
+<div class="ss-bar"><input type="search" aria-label="عبارت جست‌وجو" placeholder="چه چیزی می‌خواهید پیدا کنید؟" autocomplete="off"><button type="button" data-search-clear>پاک‌کردن</button></div>
+<p data-search-status aria-live="polite">عبارت موردنظر را بنویسید.</p><div data-search-results></div>
+</section>
 <main>
 <section class="pt-hero"><div class="container"><div><span class="pt-kicker">مؤسسه جهان سلامت | آموزش مهارت‌محور</span><h1>کارگاه آموزشی تکنسین داروخانه</h1><p>با فضای کاری داروخانه آشنا شوید و مفاهیم پایه نسخه‌خوانی، شناخت گروه‌های دارویی، اشکال دارویی، نگهداری و چیدمان اقلام دارویی را به‌صورت منظم و کاربردی بیاموزید.</p><div class="actions"><a class="btn" href="#register">دریافت اطلاعات و ثبت‌نام</a><a class="btn alt" href="#syllabus">مشاهده سرفصل‌ها</a></div></div><img src="/assets/pharmacy-technician-banner.webp.webp" alt="پوستر کارگاه آموزشی تکنسین داروخانه مؤسسه جهان سلامت" fetchpriority="high"></div></section>
 <section class="section" id="overview"><div class="container"><h2 class="pt-title">درباره کارگاه تکنسین داروخانه</h2><p>داروخانه محیطی تخصصی و حساس است که فعالیت در آن به دقت، نظم، مسئولیت‌پذیری و شناخت اصول اولیه دارویی نیاز دارد. این کارگاه برای آشنایی آموزشی با فرایندهای رایج داروخانه و تقویت دانش پایه شرکت‌کنندگان طراحی شده است.</p><p>شرکت‌کنندگان با اصطلاحات متداول نسخه، دسته‌بندی کلی داروها، شکل‌های دارویی، اصول نگهداری و چیدمان و شیوه ارتباط حرفه‌ای با مراجعه‌کنندگان آشنا می‌شوند. تمرکز دوره بر یادگیری مفاهیم پایه و شناخت حدود وظایف در محیط داروخانه است.</p><div class="grid"><article class="card"><h3>📋 نسخه‌خوانی مقدماتی</h3><p class="muted">آشنایی با اجزای نسخه، اختصارات و اصطلاحات رایج در سطح آموزشی.</p></article><article class="card"><h3>💊 شناخت داروها</h3><p class="muted">آشنایی با گروه‌های اصلی دارویی و اشکال دارویی متداول.</p></article><article class="card"><h3>🗂️ نظم و انبارداری</h3><p class="muted">شناخت اصول چیدمان، نگهداری، کنترل تاریخ انقضا و شرایط محیطی.</p></article></div></div></section>
@@ -43,4 +67,5 @@
 </div></section>
 <section class="section" id="register"><div class="container"><div class="pt-register"><span class="pt-kicker">واحد آموزش مؤسسه جهان سلامت</span><h2>برای شرکت در کارگاه تکنسین داروخانه اقدام کنید</h2><p>برای اطلاع از تاریخ شروع، ظرفیت، شهریه، شیوه برگزاری و شرایط ثبت‌نام با کارشناسان آموزش تماس بگیرید.</p><div class="actions"><a class="btn" href="tel:02166967620">تماس: ۰۲۱۶۶۹۶۷۶۲۰</a><a class="btn alt" href="tel:09365742757">موبایل: ۰۹۳۶۵۷۴۲۷۵۷</a><a class="btn alt" href="https://wa.me/989365742757?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%DA%A9%D8%A7%D8%B1%DA%AF%D8%A7%D9%87%20%D8%AA%DA%A9%D9%86%D8%B3%DB%8C%D9%86%20%D8%AF%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D9%86%D9%87%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85.">مشاوره در واتساپ</a></div></div><p class="pt-note">توجه: این کارگاه ماهیت آموزشی و آشنایی با مهارت‌های پایه دارد و جایگزین تحصیلات، صلاحیت‌ها یا مجوزهای قانونی لازم برای مسئولیت‌های تخصصی دارویی نیست. تصمیم‌گیری درمانی، تجویز و تحویل تخصصی دارو در صلاحیت افراد مجاز و مسئول فنی است.</p></div></section>
 </main><footer class="footer"><div class="container">مؤسسه جهان سلامت | پایگاه معرفی دوره‌ها و کارگاه‌های آموزشی | <a href="/">صفحه اصلی</a></div></footer>
+<script src="/assets/site-search.js" defer></script>
 </body></html>
