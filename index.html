@@ -822,7 +822,7 @@ section { padding: 78px 0px; }
 
 </main>
 <footer class="footer"><div class="wrap footerin"><div><b>مؤسسه جهان سلامت</b><br><small>مهارت بیاموزید، توانمند شوید و حرفه‌ای‌تر قدم بردارید.</small></div><div><small>مشاوره و ثبت‌نام</small><br><a href="tel:09392074625">۰۹۳۹۲۰۷۴۶۲۵</a>　|　<a href="tel:09365742757">۰۹۳۶۵۷۴۲۷۵۷</a>　|　<a href="tel:02166967620">۰۲۱۶۶۹۶۷۶۲۰</a></div></div><div class="wrap"><p class="small" style="text-align:center;color:#718696;font-size:11px;margin:8px 0">برای سنجش اثربخشی تبلیغات، منبع ورود و شناسه تصادفی نشست به‌صورت غیرشخصی ثبت می‌شود؛ نشانی IP ذخیره نمی‌شود.</p>
-<div class="visit-counter" role="status" aria-live="polite" aria-label="تعداد بازدیدهای ثبت‌شده این صفحه"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></span><span class="visit-copy"><span class="visit-label">آمار بازدید صفحه</span><span class="visit-subtitle">همراه شما در مسیر یادگیری و سلامت</span></span><strong id="visitCount">به‌زودی</strong><span class="visit-unit">بازدید</span></div></div></footer>
+<div class="visit-counter" role="status" aria-live="polite" aria-label="تعداد بازدیدهای ثبت‌شده این صفحه"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle></svg></span><span class="visit-copy"><span class="visit-label">آمار بازدید صفحه</span><span class="visit-subtitle">همراه شما در مسیر یادگیری و سلامت</span></span><strong id="visitCount">...</strong><span class="visit-unit">بازدید</span></div></div></footer>
 <div class="mobilebar"><a class="btn btn-blue" href="tel:09365742757">تماس و مشاوره</a><a class="btn btn-gold" href="https://5ff66eff1dd36.mywebzi.ir/p/1349" target="_blank" rel="noopener">ثبت‌نام و پرداخت</a></div>
 
 
@@ -895,24 +895,33 @@ section { padding: 78px 0px; }
 </script>
 
 <script>
-/* پس از انتشار Worker، نشانی آن را در خط زیر وارد کنید. */
-const COUNTER_API_URL = "https://jahan-salamat-counter.dr-kianimanesh2026.workers.dev";
+/* شمارنده رایگان و دائمی بازدید صفحه اصلی؛ بدون نیاز به Worker یا کلید API */
 (async function updatePublicVisitCounter(){
   const el = document.getElementById("visitCount");
   if (!el) return;
+  const base = "https://abacus.jasoncameron.dev";
+  const namespace = "jahanesalamat-landing-anmco-ir";
+  const key = "home";
+  const sessionKey = "jahanesalamat_home_counted";
   try {
-    const response = await fetch(COUNTER_API_URL + "/count", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ page: "/" }),
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem(sessionKey) === "1";
+    } catch (_) {}
+    const endpoint = alreadyCounted ? "get" : "hit";
+    const response = await fetch(base + "/" + endpoint + "/" + namespace + "/" + key, {
+      method: "GET",
+      mode: "cors",
       cache: "no-store"
     });
-    if (!response.ok) throw new Error("Counter unavailable");
+    if (!response.ok) throw new Error("Counter service unavailable");
     const data = await response.json();
-    el.textContent = Number(data.count).toLocaleString("fa-IR");
+    if (typeof data.value !== "number") throw new Error("Invalid counter response");
+    try { sessionStorage.setItem(sessionKey, "1"); } catch (_) {}
+    el.textContent = data.value.toLocaleString("fa-IR");
   } catch (e) {
-    el.textContent = "به‌زودی";
-    console.warn("Public counter is not configured yet.", e);
+    el.textContent = "—";
+    console.warn("Visitor counter could not be loaded.", e);
   }
 })();
 </script>
