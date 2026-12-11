@@ -134,10 +134,33 @@ document.querySelectorAll('.marketer-callout-form').forEach(form=>form.addEventL
   <div>مؤسسه جهان سلامت | آموزش مهارتی حوزه سلامت</div>
   <div id="visitor-counter" style="margin:18px auto 4px;padding:12px 16px;max-width:320px;border:1px solid #ffffff44;border-radius:14px;text-align:center;color:#fff;background:#ffffff12">
     <div style="font-weight:800;margin-bottom:6px">آمار بازدید سایت</div>
-    <div class="counterapi" style="min-height:44px;display:flex;align-items:center;justify-content:center" aria-label="شمارنده بازدید سایت"></div>
+    <div id="visitor-count-value" style="min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:1.35rem;font-weight:900" aria-live="polite" aria-label="تعداد بازدیدهای ثبت‌شده سایت">در حال دریافت آمار بازدید…</div>
   </div>
 </div>
 </footer>
-<script src="https://counterapi.com/c.js?ns=anmco.ir" async></script>
+<script>
+(function () {
+  const output = document.getElementById('visitor-count-value');
+  if (!output) return;
+  const counterKey = 'jahane_salamat_landing_anmco_ir_20261211_total';
+  fetch('https://countapi.mileshilliard.com/api/v1/hit/' + counterKey, {
+    method: 'GET',
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+  .then(function (response) {
+    if (!response.ok) throw new Error('Counter service unavailable');
+    return response.json();
+  })
+  .then(function (data) {
+    if (typeof data.value === 'undefined') throw new Error('Invalid counter response');
+    output.textContent = new Intl.NumberFormat('fa-IR').format(Number(data.value)) + ' بازدید';
+  })
+  .catch(function () {
+    output.textContent = 'آمار بازدید موقتاً در دسترس نیست';
+  });
+})();
+</script>
 <script src="/assets/site-search.js" defer></script>
 </body></html>
