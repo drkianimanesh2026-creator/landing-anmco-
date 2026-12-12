@@ -535,7 +535,18 @@ section { padding: 78px 0px; }
 .site-search-type{font-size:.72rem;color:#087e8b;font-weight:900}
 @media(max-width:560px){#site-search{padding:15px}#site-search .ss-bar{flex-wrap:wrap}#site-search input{flex-basis:100%}#site-search button{flex:1}}
 
-\n/* منوی واکنش‌گرا؛ قابل استفاده در موبایل و دسکتاپ */\n.navin{position:relative}\n.menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #c9dced;border-radius:12px;padding:10px 14px;background:#eef7ff;color:#082b68;font:800 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer;white-space:nowrap}\n.menu-toggle-icon{font-size:18px;line-height:1}\n.navlinks{display:none;position:absolute;top:calc(100% - 1px);right:0;left:0;z-index:40;flex-wrap:wrap;gap:8px;padding:16px;background:#fff;border:1px solid #e1ebf5;border-radius:0 0 18px 18px;box-shadow:0 16px 35px rgba(8,43,104,.16)}\n.navlinks a{display:block;padding:9px 13px;border-radius:10px;background:#f3f8fd;color:#23436d;font-weight:700}\n.navlinks a:hover{background:#e5f3ff;color:#0878c9}\n.nav.menu-open .navlinks{display:flex}\n@media(max-width:850px){.navlinks{display:none}.nav.menu-open .navlinks{display:flex}.navin{gap:9px}.navin>.btn-outline{display:none}.menu-toggle{padding:9px 11px;font-size:12px}.navin>.btn-blue{padding:9px 12px;font-size:12px}}\n@media(max-width:420px){.brand{font-size:14px;gap:6px}.brandmark{width:34px;height:34px}.menu-toggle{padding:8px 9px}.navin>.btn-blue{font-size:11px;padding:8px 9px}}\n</style>
+
+/* منوی واکنش‌گرا؛ قابل استفاده در موبایل و دسکتاپ */
+.navin{position:relative}
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #c9dced;border-radius:12px;padding:10px 14px;background:#eef7ff;color:#082b68;font:800 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer;white-space:nowrap}
+.menu-toggle-icon{font-size:18px;line-height:1}
+.navlinks{display:none;position:absolute;top:calc(100% - 1px);right:0;left:0;z-index:40;flex-wrap:wrap;gap:8px;padding:16px;background:#fff;border:1px solid #e1ebf5;border-radius:0 0 18px 18px;box-shadow:0 16px 35px rgba(8,43,104,.16)}
+.navlinks a{display:block;padding:9px 13px;border-radius:10px;background:#f3f8fd;color:#23436d;font-weight:700}
+.navlinks a:hover{background:#e5f3ff;color:#0878c9}
+.nav.menu-open .navlinks{display:flex}
+@media(max-width:850px){.navlinks{display:none}.nav.menu-open .navlinks{display:flex}.navin{gap:9px}.navin>.btn-outline{display:none}.menu-toggle{padding:9px 11px;font-size:12px}.navin>.btn-blue{padding:9px 12px;font-size:12px}}
+@media(max-width:420px){.brand{font-size:14px;gap:6px}.brandmark{width:34px;height:34px}.menu-toggle{padding:8px 9px}.navin>.btn-blue{font-size:11px;padding:8px 9px}}
+</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#082b68">
@@ -1051,5 +1062,19 @@ section { padding: 78px 0px; }
 <option value="سایر دوره‌های حوزه سلامت"></option>
 </datalist>
 <!-- Cloudflare Pages Analytics --><script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;99c75f4a1e3949c5b3f2edaf47c44840&quot;}"></script><!-- Cloudflare Pages Analytics -->
-<script src="/assets/site-search.js" defer></script>\n<script>\n/* باز و بسته کردن منوی اصلی در همه اندازه‌های صفحه */\n(function(){\n const header=document.querySelector(".nav");\n const toggle=document.querySelector(".menu-toggle");\n const menu=document.getElementById("main-nav-links");\n if(!header||!toggle||!menu)return;\n function closeMenu(){header.classList.remove("menu-open");toggle.setAttribute("aria-expanded","false");}\n toggle.addEventListener("click",function(){const open=header.classList.toggle("menu-open");toggle.setAttribute("aria-expanded",String(open));});\n menu.addEventListener("click",function(event){if(event.target.closest("a"))closeMenu();});\n document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMenu();});\n document.addEventListener("click",function(event){if(!header.contains(event.target))closeMenu();});\n})();\n</script>\n
+<script src="/assets/site-search.js" defer></script>
+<script>
+/* باز و بسته کردن منوی اصلی در همه اندازه‌های صفحه */
+(function(){
+ const header=document.querySelector(".nav");
+ const toggle=document.querySelector(".menu-toggle");
+ const menu=document.getElementById("main-nav-links");
+ if(!header||!toggle||!menu)return;
+ function closeMenu(){header.classList.remove("menu-open");toggle.setAttribute("aria-expanded","false");}
+ toggle.addEventListener("click",function(){const open=header.classList.toggle("menu-open");toggle.setAttribute("aria-expanded",String(open));});
+ menu.addEventListener("click",function(event){if(event.target.closest("a"))closeMenu();});
+ document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMenu();});
+ document.addEventListener("click",function(event){if(!header.contains(event.target))closeMenu();});
+})();
+</script>\n
 </body></html>
