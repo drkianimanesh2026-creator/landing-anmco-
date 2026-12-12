@@ -546,7 +546,7 @@ section { padding: 78px 0px; }
 .nav.menu-open .navlinks{display:flex}
 @media(max-width:850px){.navlinks{display:none}.nav.menu-open .navlinks{display:flex}.navin{gap:9px}.navin>.btn-outline{display:none}.menu-toggle{padding:9px 11px;font-size:12px}.navin>.btn-blue{padding:9px 12px;font-size:12px}}
 @media(max-width:420px){.brand{font-size:14px;gap:6px}.brandmark{width:34px;height:34px}.menu-toggle{padding:8px 9px}.navin>.btn-blue{font-size:11px;padding:8px 9px}}
-</style>
+\n/* چیدمان نهایی منوی دسته‌بندی‌شده */\n.nav.menu-open .navlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:start;gap:12px;max-height:min(72vh,620px);overflow-y:auto}\n.nav-group{display:flex;flex-direction:column;gap:5px;padding:10px;border:1px solid #e4edf6;border-radius:13px;background:#fbfdff}\n.nav-group strong{display:block;color:#082b68;font-size:13px;padding:2px 8px 7px;border-bottom:1px solid #e8eff6;margin-bottom:3px}\n.navlinks .nav-group a{font-size:12px;padding:7px 9px}\n@media(max-width:850px){.nav.menu-open .navlinks{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}}\n@media(max-width:480px){.nav.menu-open .navlinks{grid-template-columns:1fr;display:grid}}\n</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#082b68">
