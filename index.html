@@ -836,13 +836,13 @@ section { padding: 78px 0px; }
 <form class="contact-form" id="leadForm">
 <div class="form-grid">
 <div class="field"><label for="leadName">نام و نام خانوادگی *</label><input id="leadName" name="name" type="text" autocomplete="name" placeholder="نام و نام خانوادگی شما" required=""></div>
-<div class="field"><label for="leadPhone">شماره تماس (موبایل یا تلفن ثابت) *</label><input id="leadPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷ یا ۰۲۱۶۶۹۶۷۶۲۰" required="" pattern="[0-9۰-۹+() -]{10,16}"></div>
+<div class="field"><label for="leadPhone">شماره تماس (موبایل یا تلفن ثابت) *</label><input id="leadPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷ یا ۰۲۱۶۶۹۶۷۶۲۰" required="" pattern="[0-9۰-۹٠-٩+\(\) \-]{10,16}"></div>
 <div class="field"><label for="leadCity">شهر محل سکونت</label><input id="leadCity" name="city" type="text" placeholder="نام شهر"></div>
 <div class="field"><label for="leadMethod">روش ترجیحی ارتباط</label><select id="leadMethod" name="method"><option value="واتساپ">واتساپ</option><option value="بله">بله</option><option value="ایتا">ایتا</option><option value="تماس تلفنی">تماس تلفنی</option></select></div>
 <div class="field full"><label for="leadMessage">توضیحات یا سؤال شما</label><textarea id="leadMessage" name="message" rows="3" placeholder="اگر درباره زمان برگزاری، شهریه یا شرایط دوره سؤالی دارید بنویسید."></textarea></div>
 </div>
-<div class="form-actions"><button class="btn btn-whatsapp" type="button" data-open-channel="whatsapp">ارسال از طریق واتساپ</button><button class="btn btn-bale" type="button" data-open-channel="bale">ارسال از طریق بله</button><a class="btn btn-eitaa" href="https://eitaa.com/09365742757" target="_blank" rel="noopener">ورود مستقیم به ایتا</a><a class="btn" style="background:#102f68;color:#fff;text-align:center" href="tel:09365742757">تماس تلفنی مستقیم</a></div>
-<p class="form-note">با انتخاب روش ارتباط، پیام‌رسان یا تماس مربوط باز می‌شود. لینک بله و ایتا فعلاً با شناسه 09365742757 تنظیم شده است؛ اگر نام کاربری عمومی حساب شما متفاوت است، باید آن را جایگزین کنیم تا دقیقاً به حساب شما برسد.</p><div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+<div class="form-actions"><button class="btn btn-whatsapp" type="button" data-open-channel="whatsapp">ارسال از طریق واتساپ</button><button class="btn btn-bale" type="button" data-open-channel="bale">ارسال از طریق بله</button><button class="btn btn-eitaa" type="button" data-open-channel="eitaa">ارسال از طریق ایتا</button><a class="btn" style="background:#102f68;color:#fff;text-align:center" href="tel:09365742757">تماس تلفنی مستقیم</a></div>
+<p class="form-note">در واتساپ متن آماده باز می‌شود. برای بله و ایتا، متن درخواست را در گفت‌وگوی خصوصی مؤسسه جای‌گذاری و ارسال کنید.</p><p data-message-status role="status" aria-live="polite"></p><div data-message-ready hidden><label>متن آماده برای کپی<textarea data-message-text readonly rows="4" style="display:block;width:100%;margin:.35rem 0"></textarea></label><p><a data-message-link target="_blank" rel="noopener noreferrer"></a></p></div><div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 </form></div></section>
 <section class="final-cta"><div class="wrap"><div class="finalbox"><span class="kicker">شروع مسیر یادگیری شما</span><h2>برای یادگیری مهارت‌های کمک‌پرستاری آماده‌اید؟</h2><p>برای مشاوره، اطلاع از جزئیات دوره و تکمیل ثبت‌نام با مؤسسه جهان سلامت در ارتباط باشید.</p><a class="btn btn-gold" href="https://5ff66eff1dd36.mywebzi.ir/p/1349" target="_blank" rel="noopener">ورود به صفحه ثبت‌نام و پرداخت</a><div class="phones"><a href="tel:09392074625">۰۹۳۹۲۰۷۴۶۲۵</a><span> | </span><a href="tel:09365742757">۰۹۳۶۵۷۴۲۷۵۷</a><span> | </span><a href="tel:02166967620">۰۲۱۶۶۹۶۷۶۲۰</a></div></div></div></section>
 
@@ -1026,26 +1026,33 @@ section { padding: 78px 0px; }
   return 'سلام، برای کارگاه آموزشی کمک‌پرستاری مؤسسه جهان سلامت درخواست مشاوره دارم.\nنام و نام خانوادگی: '+val('leadName')+'\nشماره تماس: '+val('leadPhone')+(val('leadCity')?'\nشهر: '+val('leadCity'):'')+'\nروش ترجیحی ارتباط: '+val('leadMethod')+(val('leadMessage')?'\nتوضیحات: '+val('leadMessage'):'');
  }
  function valid(){return form.reportValidity();}
+function prepareLocalMessenger(form, channel, message) {
+  const routes = {bale:['بله','https://ble.ir/maharatshahr'],eitaa:['ایتا','https://eitaa.com/maharatshahr']}; 
+  const [name,url] = routes[channel];
+  const box=form.querySelector('[data-message-ready]');
+  const field=form.querySelector('[data-message-text]');
+  const link=form.querySelector('[data-message-link]');
+  const status=form.querySelector('[data-message-status]');
+  field.value=message; box.hidden=false;
+  link.href=url; link.textContent='باز کردن '+name;
+  const guide='در گفت‌وگوی خصوصی مؤسسه در '+name+' متن را جای‌گذاری و ارسال کنید.';
+  status.textContent='متن آماده است. اگر کپی خودکار انجام نشد، از کادر زیر کپی کنید. '+guide;
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(message).then(()=>{if(field.value===message&&link.href===url)status.textContent='متن کپی شد. '+guide;}).catch(()=>{});
+  window.open(url,'_blank','noopener,noreferrer');
+}
  function openChannel(channel){
   if(channel==='call'){window.location.href='tel:'+phone;return;}
-  if(channel==='eitaa'){
-   const url='https://eitaa.com/09365742757';
-   try{const area=document.createElement('textarea');area.value=message();area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();status.textContent='متن فرم کپی شد؛ گفت‌وگوی ایتا باز می‌شود. پیام را جای‌گذاری و ارسال کنید.';}catch(e){status.textContent='گفت‌وگوی ایتا باز می‌شود.';}
-   window.open(url,'_blank');return;
-  }
   if(!valid())return;
   const msg=message();
   if(channel==='whatsapp'){
-   window.open('https://wa.me/989365742757?text='+encodeURIComponent(msg),'_blank');
+   form.querySelector('[data-message-ready]').hidden=true;
+   form.querySelector('[data-message-status]').textContent='';
+   window.open('https://wa.me/989365742757?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
    status.textContent='گفت‌وگوی واتساپ با شماره شما باز شد؛ پیام را ارسال کنید.';
    return;
   }
-  const url=channel==='bale'?'https://ble.ir/09365742757':'https://eitaa.com/09365742757';
-  try{
-   const area=document.createElement('textarea');area.value=msg;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();
-   status.textContent='متن درخواست کپی شد؛ در گفت‌وگوی حساب بازشده جای‌گذاری و ارسال کنید.';
-  }catch(e){status.textContent='حساب پیام‌رسان باز می‌شود؛ متن درخواست را در گفت‌وگو وارد کنید.';}
-  window.open(url,'_blank');
+  status.textContent='';
+  if(channel==='bale'||channel==='eitaa')prepareLocalMessenger(form,channel,msg);
  }
  document.querySelectorAll('[data-open-channel]').forEach(btn=>btn.addEventListener('click',()=>openChannel(btn.dataset.openChannel)));
  const method=document.getElementById('leadMethod');
