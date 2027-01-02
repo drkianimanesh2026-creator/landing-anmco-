@@ -933,11 +933,18 @@ section { padding: 78px 0px; }
    try{
     const response=await fetch(API+'/leads',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
     const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||'ثبت درخواست انجام نشد. لطفاً دوباره تلاش کنید.');
+    if(!response.ok)throw new Error('submission_not_confirmed');
     form.reset();
     status.textContent=result.duplicate?'درخواست شما قبلاً ثبت شده است؛ کارشناسان در اولین فرصت پیگیری می‌کنند.':'درخواست شما با موفقیت ثبت شد. کارشناسان برای مشاوره با شما تماس خواهند گرفت. سپاسگزاریم.';
    }catch(error){
-    status.textContent=error.message==='Failed to fetch'?'ارتباط با سرور برقرار نشد. لطفاً اتصال اینترنت را بررسی و دوباره تلاش کنید.':(error.message||'خطا در ثبت درخواست.');
+    status.textContent='ثبت خودکار تأیید نشد. اگر پیام تأیید ندیدید، می‌توانید از این راه‌ها پیگیری کنید: ';
+    const message=['سلام، برای مشاوره دوره‌های جهان سلامت درخواست دارم.','نام: '+payload.full_name,'شماره تماس: '+payload.phone,'دوره: '+payload.course_name,payload.city?'شهر: '+payload.city:''].filter(Boolean).join('\n');
+    const whatsapp=document.createElement('a');
+    whatsapp.href='https://wa.me/989365742757?text='+encodeURIComponent(message);
+    whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';whatsapp.textContent='ارسال در واتساپ';
+    const telephone=document.createElement('a');
+    telephone.href='tel:09365742757';telephone.textContent='تماس با آموزش';
+    status.append(document.createElement('br'),whatsapp,document.createTextNode(' | '),telephone);
    }finally{button.disabled=false;}
   });
  });
